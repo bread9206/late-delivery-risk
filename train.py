@@ -1,15 +1,21 @@
 """Train and evaluate the supplied Task 18 models: python -B train.py.
 
-Prints results only; does not save model files or create project folders.
+Prints results and saves model.joblib beside this file; creates no folders.
 """
 import time
+import hashlib
+import importlib.metadata
+from pathlib import Path
+
+import joblib
 
 import lightgbm as lgb
 import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score, roc_auc_score
 
-from config import SEED, N_JOBS, EXPEDITE_PER_DAY, GATE_MIN_RECALL, GATE_AUPRC_MARGIN
+from config import (SEED, N_JOBS, EXPEDITE_PER_DAY, GATE_MIN_RECALL,
+                    GATE_AUPRC_MARGIN, LABEL_MATURITY_DAYS, TRAIN_END, VALID_END, TEST_END)
 from data import load_lines
 from features import HONEST, build_orders, build_features, split_orders, training_countries
 
@@ -44,6 +50,49 @@ def rule_score(keys, labels, train):
     k = keys.astype(str).agg(" | ".join, axis=1)
     rates = labels[train].groupby(k[train]).mean()
     return k.map(rates).fillna(labels[train].mean()).values
+
+
+
+def save_model(model, countries, X_test, expected_predictions, metrics):
+    """Save the fitted model and check that reloading keeps predictions identical."""
+    root = Path(__file__).resolve().parent
+    path = root / "model.joblib"
+    # Keep the input order, text categories and training country list with the model.
+    categories = {
+        column: X_test[column].cat.categories.tolist()
+        for column in HONEST
+        if isinstance(X_test[column].dtype, pd.CategoricalDtype)
+    }
+    # Fingerprint the source files so this model can be traced to its exact code.
+    digest = hashlib.sha256()
+    for name in ["config.py", "data.py", "features.py", "train.py"]:
+        digest.update(name.encode())
+        digest.update((root / name).read_bytes())
+    bundle = {
+        "model": model,
+        "features": list(HONEST),
+        "top_countries": countries.tolist(),
+        "categories": categories,
+        "label_maturity_days": LABEL_MATURITY_DAYS,
+        "split_dates": {"train_end": str(TRAIN_END), "valid_end": str(VALID_END), "test_end": str(TEST_END)},
+        "seed": SEED,
+        "source_sha256": digest.hexdigest(),
+        "metrics": metrics.to_dict(),
+        "packages": {name: importlib.metadata.version(name) for name in
+                     ["numpy", "pandas", "lightgbm", "scikit-learn", "joblib"]},
+    }
+    joblib.dump(bundle, path, compress=3)
+
+    # Read our own saved file back and reconstruct the categorical input types.
+    loaded = joblib.load(path)
+    restored_X = X_test.loc[:, loaded["features"]].copy()
+    for column, values in loaded["categories"].items():
+        restored_X[column] = pd.Categorical(restored_X[column], categories=values)
+    restored_predictions = loaded["model"].predict_proba(restored_X)[:, 1]
+    np.testing.assert_array_equal(restored_predictions, expected_predictions)
+    print(f"\nSaved model: {path.name} ({path.stat().st_size / 1024:.1f} KB)")
+    print(f"Reload check: identical predictions for all {len(X_test):,} test orders")
+    return path
 
 
 def train():
@@ -96,6 +145,9 @@ def train():
     ap_pass = baseline["AUPRC"] >= rule["AUPRC"] - GATE_AUPRC_MARGIN
     print("\nRecall gate:", "PASS" if recall_pass else "FAIL")
     print("AUPRC non-inferiority gate:", "PASS" if ap_pass else "FAIL")
+    if not (recall_pass and ap_pass):
+        raise RuntimeError("Quality checks failed; the saved model was not replaced")
+    save_model(model, countries, X.loc[te, HONEST], prediction[te.values], baseline)
     return model, results, countries
 
 
