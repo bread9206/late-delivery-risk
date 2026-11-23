@@ -8,6 +8,7 @@ from features import (
 )
 
 
+# Small made-up records let the tests run without loading the full dataset.
 def example_lines():
     """Two orders, each with two product lines; one was cancelled."""
     rows = []
@@ -46,6 +47,7 @@ def test_outcome_columns_cannot_enter_features():
     pd.testing.assert_frame_equal(actual, clean)
 
 
+# Check orders immediately before and exactly on each split boundary.
 def test_forward_split_boundaries_and_order_separation():
     orders = pd.DataFrame({
         "order_id": range(6),
@@ -66,6 +68,7 @@ def test_forward_split_boundaries_and_order_separation():
             assert first.isdisjoint(second)
 
 
+# Check both the seven-day wait and separation between different customers.
 def test_history_waits_seven_days_and_stays_with_customer():
     orders = pd.DataFrame({
         "customer": ["A", "B", "A", "A", "A"],
@@ -100,6 +103,7 @@ def test_lines_become_one_order_and_outcomes_stay_aligned():
     assert orders.loc[splits["valid"], "order_id"].tolist() == [202]
 
 
+# A country seen only in the future must not enter the training vocabulary.
 def test_country_vocabulary_uses_training_orders_only():
     orders = pd.DataFrame({
         "placed": pd.to_datetime(["2016-06-01", "2017-01-01", "2017-01-02"]),

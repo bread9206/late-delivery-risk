@@ -13,6 +13,7 @@ from config import SEED, N_JOBS, EXPEDITE_PER_DAY, GATE_MIN_RECALL, GATE_AUPRC_M
 from data import load_lines
 from features import HONEST, build_orders, build_features, split_orders, training_countries
 
+# Keep the supplied model settings unchanged; no tuning here.
 LGB_PARAMS = dict(n_estimators=300, learning_rate=0.05, num_leaves=31, min_child_samples=50, subsample=0.8,
                   subsample_freq=1, colsample_bytree=0.8, reg_lambda=1.0, random_state=SEED, verbose=-1, n_jobs=N_JOBS)
 
@@ -46,23 +47,27 @@ def rule_score(keys, labels, train):
 
 
 def train():
+    # Load data and prepare whole orders, their labels and the time splits.
     lines = load_lines()
     orders, outcome = build_orders(lines)
     labels = outcome.late
     splits = split_orders(orders)
     tr, te = splits["train"], splits["test"]
+    # Learn the country list from training data, then build the common features.
     countries = training_countries(orders)
     X = build_features(orders, labels, countries)
     day = orders.placed.dt.floor("D")
     for name, mask in splits.items():
         print(f"{name}: {mask.sum():,} orders")
 
+    # Train only on the training period and measure just the main model fit.
     model = lgb.LGBMClassifier(**LGB_PARAMS)
     started = time.perf_counter()
     model.fit(X.loc[tr, HONEST], labels[tr])
     training_seconds = time.perf_counter() - started
     prediction = model.predict_proba(X[HONEST])[:, 1]
 
+    # Compare with the notebook's rules, random queue and reduced-feature model.
     no_rule = [c for c in HONEST if c not in ("mode", "promise_days", "hour")]
     comparison = lgb.LGBMClassifier(**LGB_PARAMS).fit(X.loc[tr, no_rule], labels[tr])
     comparison_prediction = comparison.predict_proba(X[no_rule])[:, 1]
@@ -76,6 +81,7 @@ def train():
         ("LightGBM: everything known at placement", prediction),
         ("LightGBM: without mode, promise and hour", comparison_prediction),
     ]
+    # Evaluate every approach on the same later test orders and daily capacity.
     results = pd.DataFrame([
         evaluate(score[te.values], labels[te], day[te].values, name)
         for name, score in variants
@@ -83,6 +89,7 @@ def train():
     print(f"\nBaseline model fit only: {training_seconds:.3f} seconds")
     print(f"Daily capacity: {EXPEDITE_PER_DAY}")
     print(results.to_string(float_format=lambda v: f"{v:.6f}"))
+    # Check recall and allow AUPRC to be at most 0.01 below the simple rule.
     baseline = results.loc["LightGBM: everything known at placement"]
     rule = results.loc["rule: by mode and before/after noon"]
     recall_pass = baseline["recall@capacity"] >= GATE_MIN_RECALL
@@ -92,5 +99,6 @@ def train():
     return model, results, countries
 
 
+# Run training only when this file is executed, not when another file imports it.
 if __name__ == "__main__":
     train()

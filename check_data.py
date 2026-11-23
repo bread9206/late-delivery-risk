@@ -9,18 +9,23 @@ from features import HONEST, build_orders
 
 
 def investigate():
+    # Keep the original records and build an order-level view for the checks.
     lines = load_lines()
     orders, outcome = build_orders(lines)
     g = lines.groupby("order_id", sort=False)
+    # Separate shipped and never-shipped orders to check the label convention.
     shipped = outcome.delivery_status != "Shipping canceled"
     never_shipped = ~shipped
     rule = (outcome.real_days > orders.promise_days).astype(int)
+    # Count disagreements between lines that belong to the same order.
     disagree_label = int((g.late.nunique() > 1).sum())
     disagree_mode = int((g["mode"].nunique() > 1).sum())
     disagree_status = int((g.status.nunique() > 1).sum())
     cancelled_late = int(outcome.loc[never_shipped, "late"].sum())
     rule_matches = int((rule[shipped] == outcome.late[shipped]).sum())
+    # Investigate an extra finding that is not listed in the dataset card.
     negative_profit = orders.profit < 0
+    # Print exact counts and denominators for the diary's evidence table.
     counts = pd.DataFrame([
         {"Check": "Orders with conflicting line labels", "Count": disagree_label, "Out of": len(orders)},
         {"Check": "Orders with conflicting shipping modes", "Count": disagree_mode, "Out of": len(orders)},
@@ -38,6 +43,7 @@ def investigate():
     print("\nNEVER-SHIPPED ORDERS BY STATUS")
     print(outcome.loc[never_shipped, "status"].value_counts().loc[lambda v: v > 0].to_string())
     print("\nADDITIONAL FINDING: NEGATIVE RECORDED PROFIT")
+    # Describe negative-profit orders without treating them as invalid records.
     profit_summary = pd.DataFrame({
         "orders": [int(negative_profit.sum()), int((~negative_profit).sum())],
         "mean_recorded_profit": [orders.loc[negative_profit, "profit"].mean(), orders.loc[~negative_profit, "profit"].mean()],
@@ -53,6 +59,7 @@ def investigate():
     print("2. Keep never-shipped orders: the same test includes a cancelled order.")
     print("3. Keep future outcomes out: guarded by test_outcome_columns_cannot_enter_features.")
     print("4. Keep negative-profit orders; use this finding to qualify business-value claims.")
+    # Stop with a clear error if the listed data conventions no longer hold.
     assert disagree_label == disagree_mode == disagree_status == 0, "Conflicting order-level fields need investigation"
     assert cancelled_late == 0, "Never-shipped label convention changed"
     assert rule_matches == int(shipped.sum()), "Shipped-order label rule changed"
