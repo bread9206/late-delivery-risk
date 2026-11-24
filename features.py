@@ -67,7 +67,13 @@ def customer_history(orders: pd.DataFrame, label: pd.Series, lag_days: int = LAB
 
 
 def build_features(orders: pd.DataFrame, label: pd.Series, top_countries) -> pd.DataFrame:
-    # Build the same placement-time inputs used in the original notebook.
+    # Offline training calculates history from earlier, mature order outcomes.
+    history = customer_history(orders, label)
+    return features_with_history(orders, history, top_countries)
+
+
+def features_with_history(orders: pd.DataFrame, history: pd.DataFrame, top_countries) -> pd.DataFrame:
+    # Training and the service share this exact feature preparation code.
     X = pd.DataFrame(index=orders.index)
     X["mode"] = orders["mode"]
     X["promise_days"] = orders.promise_days
@@ -80,4 +86,4 @@ def build_features(orders: pd.DataFrame, label: pd.Series, top_countries) -> pd.
     X["market"], X["region"] = orders.market, orders.region
     # Reuse the training country list; group other countries under "other".
     X["country"] = pd.Categorical(orders.country.astype(str).where(orders.country.isin(top_countries), "other"))
-    return X.join(customer_history(orders, label))
+    return X.join(history)
