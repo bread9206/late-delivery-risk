@@ -1,4 +1,4 @@
-"""Local order-risk service. Start with: python -B -m uvicorn api:app"""
+"""Local order-risk service. Start with: python -B -m uvicorn late_delivery.api:app"""
 from contextlib import asynccontextmanager
 from datetime import datetime
 import hashlib
@@ -10,7 +10,9 @@ import pandas as pd
 from fastapi import FastAPI, Request
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from features import customer_history, features_with_history
+from late_delivery.config import MODEL_PATH, LOG_LEVEL
+from late_delivery.logging_setup import setup_logging
+from late_delivery.features import customer_history, features_with_history
 
 
 class PriorOrder(BaseModel):
@@ -100,7 +102,8 @@ def prepare_order(order, bundle):
 @asynccontextmanager
 async def lifespan(app):
     # Load the saved model once; requests never train or download data.
-    path = Path(__file__).resolve().with_name("model.joblib")
+    setup_logging(LOG_LEVEL)
+    path = MODEL_PATH
     app.state.bundle = joblib.load(path)
     app.state.model_version = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
     yield

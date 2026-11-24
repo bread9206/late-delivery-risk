@@ -1,15 +1,16 @@
 """The supplied notebook's data loaders; importing this file does not load data."""
 import hashlib
+import logging
 import os
 import time
 from pathlib import Path
 
 import pandas as pd
 
-from config import KAGGLE_HANDLE, WINDOW_START, WINDOW_END
+from late_delivery.config import KAGGLE_HANDLE, WINDOW_START, WINDOW_END, DATA_DIR
 
-# Same default location as the notebook when run from the project folder.
-DATA_DIR = Path(os.environ.get("DATASETS_TASKS_DATA", Path(__file__).resolve().parent.parent.parent / "data"))
+logger = logging.getLogger(__name__)
+
 RAW = DATA_DIR / "raw" / "dataco"
 PROCESSED = DATA_DIR / "processed"
 
@@ -68,7 +69,7 @@ def load_lines() -> pd.DataFrame:
     df = df.sort_values(["placed", "order_id", "line_id"]).reset_index(drop=True)
     PROCESSED.mkdir(parents=True, exist_ok=True)
     df.to_parquet(cache)
-    print(f"loaded + cached in {time.time()-t:.0f}s")
+    logger.info("Loaded and cached data in %.1f seconds", time.time() - t)
     return df
 
 def load_clicks() -> pd.DataFrame:

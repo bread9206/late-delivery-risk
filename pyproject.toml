@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "late-delivery-risk"
+version = "0.1.0"
+description = "ARI3217 Task 18: late-delivery risk service"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=3.1", "numpy>=2.5", "pyarrow>=26", "scikit-learn>=1.9",
+    "lightgbm>=4.7", "joblib>=1.6", "kagglehub>=1.0",
+    "PyYAML>=6", "python-dotenv>=1.2", "fastapi>=0.165", "uvicorn>=0.54",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9", "httpx>=0.28"]
+
+[project.scripts]
+late-delivery-train = "late_delivery.train:main"
+late-delivery-check-data = "late_delivery.check_data:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

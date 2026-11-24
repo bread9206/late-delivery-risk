@@ -16,3 +16,8 @@ data/
 *.pkl
 .env
 .env.*
+
+# Generated package metadata and build files
+*.egg-info/
+build/
+dist/

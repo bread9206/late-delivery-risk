@@ -1,0 +1,32 @@
+# Non-secret settings from the supplied notebook.
+seed: 3217
+n_jobs: 1
+kaggle_handle: "shashwatwork/dataco-smart-supply-chain-for-big-data-analysis"
+window_start: "2015-01-01"
+window_end: "2018-02-01"
+train_end: "2016-07-01"
+valid_end: "2017-01-01"
+test_end: "2017-10-01"
+label_maturity_days: 7
+expedite_per_day: 15
+expedite_cost_eur: 6.0
+late_cost_eur: 20.0
+promise_quantile: 0.75
+gate_min_recall: 0.40
+gate_auprc_margin: 0.01
+n_boot: 200
+psi_alert: 0.25
+data_dir: "data"
+model_path: "models/model.joblib"
+log_level: "INFO"
+# Keep the supplied learner and hyperparameters unchanged.
+model:
+  n_estimators: 300
+  learning_rate: 0.05
+  num_leaves: 31
+  min_child_samples: 50
+  subsample: 0.8
+  subsample_freq: 1
+  colsample_bytree: 0.8
+  reg_lambda: 1.0
+  verbose: -1

@@ -1,11 +1,11 @@
-"""Entry 1 data investigation. Run: python -B check_data.py.
+"""Entry 1 data investigation. Run: python -B -m late_delivery.check_data.
 
 Reads the existing data through the supplied loader and prints evidence only.
 """
 import pandas as pd
 
-from data import load_lines
-from features import HONEST, build_orders
+from late_delivery.data import load_lines
+from late_delivery.features import HONEST, build_orders
 
 
 def investigate():
@@ -68,5 +68,9 @@ def investigate():
     return counts
 
 
-if __name__ == "__main__":
+def main():
     investigate()
+
+
+if __name__ == "__main__":
+    main()

@@ -6,9 +6,10 @@ import pytest
 from pathlib import Path
 from fastapi.testclient import TestClient
 
-from api import app, OrderRequest, prepare_order
-from data import load_lines
-from features import build_orders, build_features
+from late_delivery.config import MODEL_PATH
+from late_delivery.api import app, OrderRequest, prepare_order
+from late_delivery.data import load_lines
+from late_delivery.features import build_orders, build_features
 
 
 def example_request():
@@ -53,7 +54,7 @@ def test_service_rejects_bad_totals_and_missing_history(client):
 
 def test_online_features_match_offline_for_real_orders():
     # Use existing cached data; this test does not train or write model files.
-    bundle = joblib.load(Path(__file__).resolve().with_name("model.joblib"))
+    bundle = joblib.load(MODEL_PATH)
     orders, outcomes = build_orders(load_lines())
     expected = build_features(orders, outcomes.late, pd.Index(bundle["top_countries"]))
     for column, categories in bundle["categories"].items():

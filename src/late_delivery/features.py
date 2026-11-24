@@ -5,7 +5,7 @@ No data is loaded or model trained when this module is imported.
 import numpy as np
 import pandas as pd
 
-from config import TRAIN_END, VALID_END, TEST_END, LABEL_MATURITY_DAYS
+from late_delivery.config import TRAIN_END, VALID_END, TEST_END, LABEL_MATURITY_DAYS
 
 # Only these 16 features are passed to the supplied model.
 ORDER = ["mode", "promise_days", "hour", "dow", "n_lines", "units", "value", "discount_rate", "segment"]
