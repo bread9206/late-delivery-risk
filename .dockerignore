@@ -1,0 +1,12 @@
+# Send only files needed for the service build to Docker.
+**
+!Dockerfile
+!pyproject.toml
+!requirements.txt
+!src/
+!src/late_delivery/
+!src/late_delivery/*.py
+!config/
+!config/config.yaml
+!models/
+!models/model.joblib
