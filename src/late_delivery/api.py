@@ -2,14 +2,18 @@
 from contextlib import asynccontextmanager
 from datetime import datetime
 import hashlib
+import time
 from pathlib import Path
 from typing import Literal
 
 import joblib
 import pandas as pd
 from fastapi import FastAPI, Request
+from fastapi.responses import HTMLResponse, Response
+from prometheus_client import CONTENT_TYPE_LATEST
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from late_delivery.monitoring import Monitoring, DASHBOARD
 from late_delivery.config import MODEL_PATH, LOG_LEVEL
 from late_delivery.logging_setup import setup_logging
 from late_delivery.features import customer_history, features_with_history
@@ -106,10 +110,42 @@ async def lifespan(app):
     path = MODEL_PATH
     app.state.bundle = joblib.load(path)
     app.state.model_version = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+    app.state.monitoring = Monitoring(app.state.model_version)
     yield
 
 
 app = FastAPI(title="Late-delivery risk", lifespan=lifespan)
+
+
+# Measure only prediction requests, so dashboard refreshes do not inflate traffic.
+@app.middleware("http")
+async def monitor_risk_requests(request: Request, call_next):
+    if request.url.path != "/risk" or request.method != "POST":
+        return await call_next(request)
+    started = time.perf_counter()
+    status = 500
+    try:
+        response = await call_next(request)
+        status = response.status_code
+        return response
+    finally:
+        prediction = getattr(request.state, "prediction", None) if status == 200 else None
+        request.app.state.monitoring.record(status, time.perf_counter() - started, prediction)
+
+
+@app.get("/metrics")
+def metrics(request: Request):
+    return Response(content=request.app.state.monitoring.export(), headers={"Content-Type": CONTENT_TYPE_LATEST})
+
+
+@app.get("/monitoring")
+def monitoring(request: Request):
+    return request.app.state.monitoring.snapshot()
+
+
+@app.get("/dashboard", response_class=HTMLResponse)
+def dashboard():
+    return DASHBOARD
 
 
 @app.get("/health")
@@ -126,5 +162,6 @@ def risk(order: OrderRequest, request: Request):
     except ValueError as error:
         raise HTTPException(status_code=422, detail=str(error)) from error
     score = float(bundle["model"].predict_proba(X)[0, 1])
+    request.state.prediction = {"order_ref": order.order_ref, "mode": order.mode, "risk_score": score}
     return RiskResponse(order_ref=order.order_ref, risk_score=score,
                         model_version=request.app.state.model_version)

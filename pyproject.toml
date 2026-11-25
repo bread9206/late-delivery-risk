@@ -10,7 +10,7 @@ requires-python = ">=3.11"
 dependencies = [
     "pandas>=3.1", "numpy>=2.5", "pyarrow>=26", "scikit-learn>=1.9",
     "lightgbm>=4.7", "joblib>=1.6", "kagglehub>=1.0",
-    "PyYAML>=6", "python-dotenv>=1.2", "fastapi>=0.165", "uvicorn>=0.54",
+    "prometheus-client>=0.26", "PyYAML>=6", "python-dotenv>=1.2", "fastapi>=0.165", "uvicorn>=0.54",
 ]
 
 [project.optional-dependencies]
