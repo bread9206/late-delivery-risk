@@ -1,0 +1,17 @@
+{
+  "run_id": "12d912cf1342430aa20dd3f6d8d47bca",
+  "champion_version": 6,
+  "periods": 19,
+  "drift_investigations": 0,
+  "retraining_reviews": 0,
+  "capacity_reviews": 4,
+  "policy": {
+    "psi_alert": 0.25,
+    "consecutive_periods": 2,
+    "capacity_orders_per_day": 15,
+    "recall_alert": 0.4,
+    "retrain_auprc_margin": 0.01,
+    "alias_owner": "Nathan Tanti as project owner; operations lead in a real deployment"
+  },
+  "limitations": "Retrospective simulation; no live alerts or automatic retraining"
+}

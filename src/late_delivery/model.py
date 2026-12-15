@@ -17,10 +17,10 @@ logger = logging.getLogger(__name__)
 LGB_PARAMS = dict(SETTINGS["model"], random_state=SEED, n_jobs=N_JOBS)
 
 
-def save_model(model, countries, X_test, expected_predictions, metrics):
+def save_model(model, countries, X_test, expected_predictions, metrics, path=None):
     """Save the fitted model and check that reloading keeps predictions identical."""
     root = Path(__file__).resolve().parent
-    path = MODEL_PATH
+    path = Path(path) if path is not None else MODEL_PATH
     path.parent.mkdir(parents=True, exist_ok=True)
     # Keep the input order, text categories and training country list with the model.
     categories = {

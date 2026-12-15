@@ -1,0 +1,136 @@
+/Applications/Xcode.app/Contents/Developer/usr/bin/make lint
+/opt/anaconda3/envs/late-delivery/bin/python -m ruff check src tests
+All checks passed!
+/Applications/Xcode.app/Contents/Developer/usr/bin/make test
+/opt/anaconda3/envs/late-delivery/bin/python -B -m pytest -p no:cacheprovider -v
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /opt/anaconda3/envs/late-delivery/bin/python
+rootdir: /Users/nathantanti/Desktop/Enterprise/late-delivery-risk
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.14.8, anyio-4.16.0
+collecting ... collected 28 items
+
+tests/test_api.py::test_service_scores_without_retraining PASSED         [  3%]
+tests/test_api.py::test_service_rejects_outcome_leakage PASSED           [  7%]
+tests/test_api.py::test_service_rejects_bad_totals_and_missing_history PASSED [ 10%]
+tests/test_api.py::test_online_features_match_offline_for_real_orders PASSED [ 14%]
+tests/test_api.py::test_monitoring_counts_and_prediction_log PASSED      [ 17%]
+tests/test_api.py::test_rejected_inputs_are_counted_without_prediction_log PASSED [ 21%]
+tests/test_api.py::test_failed_predictions_are_counted PASSED            [ 25%]
+tests/test_entry2.py::test_fingerprint_ignores_row_order_but_detects_changed_values PASSED [ 28%]
+tests/test_entry2.py::test_data_validation_rejects_bad_records[duplicate] PASSED [ 32%]
+tests/test_entry2.py::test_data_validation_rejects_bad_records[label] PASSED [ 35%]
+tests/test_entry2.py::test_data_validation_rejects_bad_records[negative_quantity] PASSED [ 39%]
+tests/test_entry2.py::test_data_validation_rejects_bad_records[mode] PASSED [ 42%]
+tests/test_entry2.py::test_data_validation_rejects_bad_records[nan] PASSED [ 46%]
+tests/test_entry2.py::test_data_validation_rejects_bad_records[missing_column] PASSED [ 50%]
+tests/test_entry2.py::test_negative_profit_is_valid_and_cancelled_orders_stay PASSED [ 53%]
+tests/test_entry2.py::test_day_bootstrap_repeats_a_whole_queue_without_sharing_capacity PASSED [ 57%]
+tests/test_entry2.py::test_gate_blocks_high_auprc_with_inadequate_recall_and_vice_versa PASSED [ 60%]
+tests/test_entry2.py::test_psi_handles_new_categories_missing_values_and_constant_reference PASSED [ 64%]
+tests/test_entry2.py::test_loud_market_drift_does_not_trigger_retraining PASSED [ 67%]
+tests/test_entry2.py::test_frozen_hash_is_checked_before_scoring PASSED  [ 71%]
+tests/test_entry2.py::test_registry_rejects_failed_and_random_runs[FAILED-forward] PASSED [ 75%]
+tests/test_entry2.py::test_registry_rejects_failed_and_random_runs[FINISHED-random] PASSED [ 78%]
+tests/test_entry2.py::test_registry_rejects_unapproved_actor_without_changing_alias PASSED [ 82%]
+tests/test_features.py::test_outcome_columns_cannot_enter_features PASSED [ 85%]
+tests/test_features.py::test_forward_split_boundaries_and_order_separation PASSED [ 89%]
+tests/test_features.py::test_history_waits_seven_days_and_stays_with_customer PASSED [ 92%]
+tests/test_features.py::test_lines_become_one_order_and_outcomes_stay_aligned PASSED [ 96%]
+tests/test_features.py::test_country_vocabulary_uses_training_orders_only PASSED [100%]
+
+=============================== warnings summary ===============================
+../../../../../opt/anaconda3/envs/late-delivery/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  /opt/anaconda3/envs/late-delivery/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+../../../../../opt/anaconda3/envs/late-delivery/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /opt/anaconda3/envs/late-delivery/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 28 passed, 2 warnings in 1.51s ========================
+/Applications/Xcode.app/Contents/Developer/usr/bin/make validate
+/opt/anaconda3/envs/late-delivery/bin/python -B -m late_delivery.holdout
+{
+  "start": "2017-01-01",
+  "end": "2017-10-01",
+  "rows": 15586,
+  "sha256": "9098bf093fc32f964a36952e7489af2b73b5a5115a8db145e6bdfa47f380a6da",
+  "data_sha256": "b61e28c78f5a94b1581b2d490a5162b36e727875dd233d82378ad63fb12bb559",
+  "format": "sorted order-level JSON values, dates ISO nanoseconds, float precision 15"
+}
+/Applications/Xcode.app/Contents/Developer/usr/bin/make gate
+/opt/anaconda3/envs/late-delivery/bin/python -B -m late_delivery.gate
+2026/12/15 13:53:39 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at /opt/anaconda3/envs/late-delivery/lib/python3.12/site-packages/mlflow/assistant/skills/mlflow-trace-instrumentation/SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+{
+  "run_id": "82bf03e76a314b86a605ea637066330c",
+  "split": "forward",
+  "metrics": {
+    "auprc": 0.8114064742523859,
+    "roc_auc": 0.7568779889615465,
+    "recall_at_capacity": 0.41996699669966997,
+    "precision_at_capacity": 0.8700854700854701
+  },
+  "gate_passed": true,
+  "registered_version": null
+}
+{
+  "passed": true,
+  "checks": {
+    "recall_at_capacity": true,
+    "auprc_non_inferiority": true
+  },
+  "primary_metric": "recall_at_capacity",
+  "policy": {
+    "min_recall": 0.4,
+    "auprc_margin": 0.01
+  },
+  "run_id": "82bf03e76a314b86a605ea637066330c",
+  "metrics": {
+    "auprc": 0.8114064742523859,
+    "roc_auc": 0.7568779889615465,
+    "recall_at_capacity": 0.41996699669966997,
+    "precision_at_capacity": 0.8700854700854701
+  },
+  "baseline": {
+    "auprc": 0.8088967884414587,
+    "roc_auc": 0.7536356307916265,
+    "recall_at_capacity": 0.4209099481376709,
+    "precision_at_capacity": 0.872039072039072
+  },
+  "bootstrap": {
+    "method": "paired whole-day percentile bootstrap",
+    "confidence": 0.95,
+    "seed": 3217,
+    "resamples": 200,
+    "intervals": {
+      "model_auprc": [
+        0.8009737297798343,
+        0.821717256951542
+      ],
+      "model_recall_at_capacity": [
+        0.4144142057866429,
+        0.4268957979849316
+      ],
+      "baseline_auprc": [
+        0.7985882934107303,
+        0.8188430844609539
+      ],
+      "baseline_recall_at_capacity": [
+        0.4156387642617431,
+        0.4273168279567774
+      ],
+      "difference_auprc": [
+        -0.002977338845816463,
+        0.0086691081912023
+      ],
+      "difference_recall_at_capacity": [
+        -0.0043351945259214,
+        0.0022420137017543536
+      ]
+    }
+  },
+  "holdout_sha256": "9098bf093fc32f964a36952e7489af2b73b5a5115a8db145e6bdfa47f380a6da"
+}

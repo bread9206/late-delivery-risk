@@ -1,0 +1,275 @@
+{
+  "runs": [
+    {
+      "run_id": "4369dad3114f49aea34587ec43e70516",
+      "split": "random",
+      "source": {
+        "git_commit": "3045034dc2234a3482197e877466ae4aa15ebb31",
+        "working_tree_dirty": "true",
+        "source_sha256": "0f3b384109d0d6e563412474eb4df46d6e2bfe4021a23b9a867433cce7e64fb1"
+      },
+      "manifest": {
+        "start": "2017-01-01",
+        "end": "2017-10-01",
+        "rows": 15586,
+        "sha256": "9098bf093fc32f964a36952e7489af2b73b5a5115a8db145e6bdfa47f380a6da",
+        "data_sha256": "b61e28c78f5a94b1581b2d490a5162b36e727875dd233d82378ad63fb12bb559",
+        "format": "sorted order-level JSON values, dates ISO nanoseconds, float precision 15"
+      },
+      "fit_seconds": 0.34106245799921453,
+      "train_orders": 31249,
+      "test_orders": 15586,
+      "evaluation_days": 1004,
+      "evaluation_orders_per_day": 15.52390438247012,
+      "prediction_sha256": "12f2be0337107d5f8b353a4a4ae4d1fc58c4de2494b73f8be243dfb7712eba33",
+      "metrics": {
+        "auprc": 0.8138974007736768,
+        "roc_auc": 0.7555024598722112,
+        "recall_at_capacity": 0.9341689117957128,
+        "precision_at_capacity": 0.5718895661527429
+      },
+      "baseline": {
+        "auprc": 0.8175927840929066,
+        "roc_auc": 0.7600025112453925,
+        "recall_at_capacity": 0.9355745578071922,
+        "precision_at_capacity": 0.572750089637863
+      },
+      "bootstrap": {
+        "method": "paired whole-day percentile bootstrap",
+        "confidence": 0.95,
+        "seed": 3217,
+        "resamples": 200,
+        "intervals": {
+          "model_auprc": [
+            0.8045372849381022,
+            0.8220103663607176
+          ],
+          "model_recall_at_capacity": [
+            0.9268059448971557,
+            0.9403577988532327
+          ],
+          "baseline_auprc": [
+            0.8093663067155054,
+            0.8257849187960425
+          ],
+          "baseline_recall_at_capacity": [
+            0.9292501111358079,
+            0.9415479032225363
+          ],
+          "difference_auprc": [
+            -0.007972822676483488,
+            0.0011933356869254215
+          ],
+          "difference_recall_at_capacity": [
+            -0.0058292515942743985,
+            0.0027115503642220593
+          ]
+        }
+      },
+      "gate": {
+        "passed": true,
+        "checks": {
+          "recall_at_capacity": true,
+          "auprc_non_inferiority": true
+        },
+        "primary_metric": "recall_at_capacity",
+        "policy": {
+          "min_recall": 0.4,
+          "auprc_margin": 0.01
+        }
+      }
+    },
+    {
+      "run_id": "3e28ed30d7504d86aa816a84f57d72a0",
+      "split": "forward",
+      "source": {
+        "git_commit": "3045034dc2234a3482197e877466ae4aa15ebb31",
+        "working_tree_dirty": "true",
+        "source_sha256": "0f3b384109d0d6e563412474eb4df46d6e2bfe4021a23b9a867433cce7e64fb1"
+      },
+      "manifest": {
+        "start": "2017-01-01",
+        "end": "2017-10-01",
+        "rows": 15586,
+        "sha256": "9098bf093fc32f964a36952e7489af2b73b5a5115a8db145e6bdfa47f380a6da",
+        "data_sha256": "b61e28c78f5a94b1581b2d490a5162b36e727875dd233d82378ad63fb12bb559",
+        "format": "sorted order-level JSON values, dates ISO nanoseconds, float precision 15"
+      },
+      "fit_seconds": 0.3524031249980908,
+      "train_orders": 31249,
+      "test_orders": 15586,
+      "evaluation_days": 273,
+      "evaluation_orders_per_day": 57.091575091575095,
+      "prediction_sha256": "1d0d5b25ab9d6c7797ef78c2c8ad1a9c9f5a9cb67e5781f9841678b0ff6dbbe4",
+      "metrics": {
+        "auprc": 0.8114064742523859,
+        "roc_auc": 0.7568779889615465,
+        "recall_at_capacity": 0.41996699669966997,
+        "precision_at_capacity": 0.8700854700854701
+      },
+      "baseline": {
+        "auprc": 0.8088967884414587,
+        "roc_auc": 0.7536356307916265,
+        "recall_at_capacity": 0.4209099481376709,
+        "precision_at_capacity": 0.872039072039072
+      },
+      "bootstrap": {
+        "method": "paired whole-day percentile bootstrap",
+        "confidence": 0.95,
+        "seed": 3217,
+        "resamples": 200,
+        "intervals": {
+          "model_auprc": [
+            0.8009737297798343,
+            0.821717256951542
+          ],
+          "model_recall_at_capacity": [
+            0.4144142057866429,
+            0.4268957979849316
+          ],
+          "baseline_auprc": [
+            0.7985882934107303,
+            0.8188430844609539
+          ],
+          "baseline_recall_at_capacity": [
+            0.4156387642617431,
+            0.4273168279567774
+          ],
+          "difference_auprc": [
+            -0.002977338845816463,
+            0.0086691081912023
+          ],
+          "difference_recall_at_capacity": [
+            -0.0043351945259214,
+            0.0022420137017543536
+          ]
+        }
+      },
+      "gate": {
+        "passed": true,
+        "checks": {
+          "recall_at_capacity": true,
+          "auprc_non_inferiority": true
+        },
+        "primary_metric": "recall_at_capacity",
+        "policy": {
+          "min_recall": 0.4,
+          "auprc_margin": 0.01
+        }
+      },
+      "registered_version": "6",
+      "model_uri": "models:/late-delivery-risk/6"
+    },
+    {
+      "run_id": "ac67484fb26b44e6842706d22929d0c3",
+      "split": "forward",
+      "source": {
+        "git_commit": "3045034dc2234a3482197e877466ae4aa15ebb31",
+        "working_tree_dirty": "true",
+        "source_sha256": "0f3b384109d0d6e563412474eb4df46d6e2bfe4021a23b9a867433cce7e64fb1"
+      },
+      "manifest": {
+        "start": "2017-01-01",
+        "end": "2017-10-01",
+        "rows": 15586,
+        "sha256": "9098bf093fc32f964a36952e7489af2b73b5a5115a8db145e6bdfa47f380a6da",
+        "data_sha256": "b61e28c78f5a94b1581b2d490a5162b36e727875dd233d82378ad63fb12bb559",
+        "format": "sorted order-level JSON values, dates ISO nanoseconds, float precision 15"
+      },
+      "fit_seconds": 0.36393958299595397,
+      "train_orders": 31249,
+      "test_orders": 15586,
+      "evaluation_days": 273,
+      "evaluation_orders_per_day": 57.091575091575095,
+      "prediction_sha256": "1d0d5b25ab9d6c7797ef78c2c8ad1a9c9f5a9cb67e5781f9841678b0ff6dbbe4",
+      "metrics": {
+        "auprc": 0.8114064742523859,
+        "roc_auc": 0.7568779889615465,
+        "recall_at_capacity": 0.41996699669966997,
+        "precision_at_capacity": 0.8700854700854701
+      },
+      "baseline": {
+        "auprc": 0.8088967884414587,
+        "roc_auc": 0.7536356307916265,
+        "recall_at_capacity": 0.4209099481376709,
+        "precision_at_capacity": 0.872039072039072
+      },
+      "bootstrap": {
+        "method": "paired whole-day percentile bootstrap",
+        "confidence": 0.95,
+        "seed": 3217,
+        "resamples": 200,
+        "intervals": {
+          "model_auprc": [
+            0.8009737297798343,
+            0.821717256951542
+          ],
+          "model_recall_at_capacity": [
+            0.4144142057866429,
+            0.4268957979849316
+          ],
+          "baseline_auprc": [
+            0.7985882934107303,
+            0.8188430844609539
+          ],
+          "baseline_recall_at_capacity": [
+            0.4156387642617431,
+            0.4273168279567774
+          ],
+          "difference_auprc": [
+            -0.002977338845816463,
+            0.0086691081912023
+          ],
+          "difference_recall_at_capacity": [
+            -0.0043351945259214,
+            0.0022420137017543536
+          ]
+        }
+      },
+      "gate": {
+        "passed": true,
+        "checks": {
+          "recall_at_capacity": true,
+          "auprc_non_inferiority": true
+        },
+        "primary_metric": "recall_at_capacity",
+        "policy": {
+          "min_recall": 0.4,
+          "auprc_margin": 0.01
+        }
+      },
+      "registered_version": "7",
+      "model_uri": "models:/late-delivery-risk/7"
+    }
+  ],
+  "rollback": {
+    "events": [
+      {
+        "at_utc": "2026-12-15T12:53:09.158576+00:00",
+        "actor": "nathan tanti",
+        "from_version": 4,
+        "to_version": "6",
+        "reason": "Initial passing forward version"
+      },
+      {
+        "at_utc": "2026-12-15T12:53:09.179885+00:00",
+        "actor": "nathan tanti",
+        "from_version": 6,
+        "to_version": "7",
+        "reason": "Reproducibility repeat; same learner and data"
+      },
+      {
+        "at_utc": "2026-12-15T12:53:09.202526+00:00",
+        "actor": "nathan tanti",
+        "from_version": 7,
+        "to_version": "6",
+        "reason": "Rollback exercise to previous passing version"
+      }
+    ],
+    "champion": 6,
+    "challenger": 7,
+    "scope": "Registry alias rollback tested; existing API loads a local bundle on startup, not this alias"
+  },
+  "github_ci": "Pending public repository and actual GitHub Actions runs",
+  "peer_review": "Pending another student's review; no feedback invented"
+}

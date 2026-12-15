@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=9", "httpx>=0.28"]
+dev = ["pytest>=9", "httpx>=0.28", "mlflow==3.18.1", "ruff==0.17.7", "matplotlib>=3.11"]
 
 [project.scripts]
 late-delivery-train = "late_delivery.train:main"
@@ -25,3 +25,9 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

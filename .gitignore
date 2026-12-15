@@ -21,3 +21,12 @@ data/
 *.egg-info/
 build/
 dist/
+
+# Entry 2 tracking database, model artifacts and temporary linter files
+mlruns/
+.ruff_cache/
+reports/entry2/*.joblib
+*.mov
+*.mp4
+# These are aggregate monitoring results, not raw order/customer records.
+!reports/entry2/*.csv

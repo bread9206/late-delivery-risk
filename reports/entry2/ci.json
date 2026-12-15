@@ -1,0 +1,79 @@
+{
+  "run_id": "82bf03e76a314b86a605ea637066330c",
+  "split": "forward",
+  "source": {
+    "git_commit": "3045034dc2234a3482197e877466ae4aa15ebb31",
+    "working_tree_dirty": "true",
+    "source_sha256": "0f3b384109d0d6e563412474eb4df46d6e2bfe4021a23b9a867433cce7e64fb1"
+  },
+  "manifest": {
+    "start": "2017-01-01",
+    "end": "2017-10-01",
+    "rows": 15586,
+    "sha256": "9098bf093fc32f964a36952e7489af2b73b5a5115a8db145e6bdfa47f380a6da",
+    "data_sha256": "b61e28c78f5a94b1581b2d490a5162b36e727875dd233d82378ad63fb12bb559",
+    "format": "sorted order-level JSON values, dates ISO nanoseconds, float precision 15"
+  },
+  "fit_seconds": 0.3587028750043828,
+  "train_orders": 31249,
+  "test_orders": 15586,
+  "evaluation_days": 273,
+  "evaluation_orders_per_day": 57.091575091575095,
+  "prediction_sha256": "1d0d5b25ab9d6c7797ef78c2c8ad1a9c9f5a9cb67e5781f9841678b0ff6dbbe4",
+  "metrics": {
+    "auprc": 0.8114064742523859,
+    "roc_auc": 0.7568779889615465,
+    "recall_at_capacity": 0.41996699669966997,
+    "precision_at_capacity": 0.8700854700854701
+  },
+  "baseline": {
+    "auprc": 0.8088967884414587,
+    "roc_auc": 0.7536356307916265,
+    "recall_at_capacity": 0.4209099481376709,
+    "precision_at_capacity": 0.872039072039072
+  },
+  "bootstrap": {
+    "method": "paired whole-day percentile bootstrap",
+    "confidence": 0.95,
+    "seed": 3217,
+    "resamples": 200,
+    "intervals": {
+      "model_auprc": [
+        0.8009737297798343,
+        0.821717256951542
+      ],
+      "model_recall_at_capacity": [
+        0.4144142057866429,
+        0.4268957979849316
+      ],
+      "baseline_auprc": [
+        0.7985882934107303,
+        0.8188430844609539
+      ],
+      "baseline_recall_at_capacity": [
+        0.4156387642617431,
+        0.4273168279567774
+      ],
+      "difference_auprc": [
+        -0.002977338845816463,
+        0.0086691081912023
+      ],
+      "difference_recall_at_capacity": [
+        -0.0043351945259214,
+        0.0022420137017543536
+      ]
+    }
+  },
+  "gate": {
+    "passed": true,
+    "checks": {
+      "recall_at_capacity": true,
+      "auprc_non_inferiority": true
+    },
+    "primary_metric": "recall_at_capacity",
+    "policy": {
+      "min_recall": 0.4,
+      "auprc_margin": 0.01
+    }
+  }
+}

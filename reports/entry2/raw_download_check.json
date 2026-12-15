@@ -1,0 +1,19 @@
+{
+  "run_id": "66b162f6772d4ded840a8cb6ccc32ac9",
+  "result": "PASS",
+  "method": "Fresh public Kaggle CSV download and preprocessing in a temporary data directory",
+  "source": {
+    "git_commit": "3045034dc2234a3482197e877466ae4aa15ebb31",
+    "working_tree_dirty": "true",
+    "source_sha256": "0f3b384109d0d6e563412474eb4df46d6e2bfe4021a23b9a867433cce7e64fb1"
+  },
+  "holdout": {
+    "start": "2017-01-01",
+    "end": "2017-10-01",
+    "rows": 15586,
+    "sha256": "9098bf093fc32f964a36952e7489af2b73b5a5115a8db145e6bdfa47f380a6da",
+    "data_sha256": "b61e28c78f5a94b1581b2d490a5162b36e727875dd233d82378ad63fb12bb559",
+    "format": "sorted order-level JSON values, dates ISO nanoseconds, float precision 15"
+  },
+  "reused_processed_data": false
+}

@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "github_actions": false,
+  "command": "make ci",
+  "run_id": "82bf03e76a314b86a605ea637066330c",
+  "source": {
+    "git_commit": "3045034dc2234a3482197e877466ae4aa15ebb31",
+    "working_tree_dirty": "true",
+    "source_sha256": "0f3b384109d0d6e563412474eb4df46d6e2bfe4021a23b9a867433cce7e64fb1"
+  }
+}

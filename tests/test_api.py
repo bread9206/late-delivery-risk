@@ -3,7 +3,6 @@ import joblib
 import numpy as np
 import pandas as pd
 import pytest
-from pathlib import Path
 from fastapi.testclient import TestClient
 
 from late_delivery.config import MODEL_PATH
@@ -52,6 +51,7 @@ def test_service_rejects_bad_totals_and_missing_history(client):
     assert client.post("/risk", json=payload).status_code == 422
 
 
+@pytest.mark.skipif(not MODEL_PATH.exists(), reason="Real-data parity runs after training; API unit tests use a test double")
 def test_online_features_match_offline_for_real_orders():
     # Use existing cached data; this test does not train or write model files.
     bundle = joblib.load(MODEL_PATH)

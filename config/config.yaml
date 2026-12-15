@@ -1,25 +1,23 @@
-# Non-secret settings from the supplied notebook.
 seed: 3217
 n_jobs: 1
-kaggle_handle: "shashwatwork/dataco-smart-supply-chain-for-big-data-analysis"
-window_start: "2015-01-01"
-window_end: "2018-02-01"
-train_end: "2016-07-01"
-valid_end: "2017-01-01"
-test_end: "2017-10-01"
+kaggle_handle: shashwatwork/dataco-smart-supply-chain-for-big-data-analysis
+window_start: '2015-01-01'
+window_end: '2018-02-01'
+train_end: '2016-07-01'
+valid_end: '2017-01-01'
+test_end: '2017-10-01'
 label_maturity_days: 7
 expedite_per_day: 15
 expedite_cost_eur: 6.0
 late_cost_eur: 20.0
 promise_quantile: 0.75
-gate_min_recall: 0.40
+gate_min_recall: 0.4
 gate_auprc_margin: 0.01
 n_boot: 200
 psi_alert: 0.25
-data_dir: "data"
-model_path: "models/model.joblib"
-log_level: "INFO"
-# Keep the supplied learner and hyperparameters unchanged.
+data_dir: data
+model_path: models/model.joblib
+log_level: INFO
 model:
   n_estimators: 300
   learning_rate: 0.05
@@ -30,3 +28,25 @@ model:
   colsample_bytree: 0.8
   reg_lambda: 1.0
   verbose: -1
+entry2:
+  holdout:
+    start: '2017-01-01'
+    end: '2017-10-01'
+    rows: 15586
+    sha256: 9098bf093fc32f964a36952e7489af2b73b5a5115a8db145e6bdfa47f380a6da
+    data_sha256: b61e28c78f5a94b1581b2d490a5162b36e727875dd233d82378ad63fb12bb559
+    format: sorted order-level JSON values, dates ISO nanoseconds, float precision
+      15
+  gate:
+    min_recall: 0.4
+    auprc_margin: 0.01
+  bootstrap_resamples: 200
+  experiment: late-delivery-entry2
+  registered_model: late-delivery-risk
+  monitoring:
+    psi_alert: 0.25
+    consecutive_periods: 2
+    capacity_orders_per_day: 15
+    recall_alert: 0.4
+    retrain_auprc_margin: 0.01
+    alias_owner: Nathan Tanti as project owner; operations lead in a real deployment
