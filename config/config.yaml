@@ -33,7 +33,7 @@ entry2:
     start: '2017-01-01'
     end: '2017-10-01'
     rows: 15586
-    sha256: 9098bf093fc32f964a36952e7489af2b73b5a5115a8db145e6bdfa47f380a6da
+    sha256: 0000000000000000000000000000000000000000000000000000000000000000
     data_sha256: b61e28c78f5a94b1581b2d490a5162b36e727875dd233d82378ad63fb12bb559
     format: sorted order-level JSON values, dates ISO nanoseconds, float precision
       15
