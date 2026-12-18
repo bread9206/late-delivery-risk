@@ -71,12 +71,17 @@ control. model_card.md describes intended use, limits, monitoring and rollback.
 
 reports/entry2 stores reproducible JSON results, a monthly drift/quality plot,
 weekly delayed metrics and daily capacity checks. mlruns holds the real MLflow
-run and model records. Keep it locally or as a private CI artifact. The monitoring
+run and model records. Keep it locally or as a GitHub Actions artifact. The monitoring
 command runs retrospectively; it does not send live alerts or retrain automatically.
 
 Public repository: https://github.com/bread9206/late-delivery-risk
 The workflow runs on every push. Actual GitHub Actions evidence is recorded
-separately from local test logs. The entry2-validation-check branch demonstrates
+in reports/entry2/github_actions.json, separately from local test logs.
+
+- [Passing main run](https://github.com/bread9206/late-delivery-risk/actions/runs/50358758958)
+- [Intentional validation failure](https://github.com/bread9206/late-delivery-risk/actions/runs/50355153172)
+
+The entry2-validation-check branch demonstrates
 an incorrect frozen fingerprint being rejected before model scoring.
 
 The first Linux run found different main categories for equal-value product lines.

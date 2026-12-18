@@ -270,6 +270,10 @@
     "challenger": 9,
     "scope": "Registry alias rollback tested; existing API loads a local bundle on startup, not this alias"
   },
-  "github_ci": "Pending public repository and actual GitHub Actions runs",
+  "github_ci": {
+    "evidence": "reports/entry2/github_actions.json",
+    "passing_run": "https://github.com/bread9206/late-delivery-risk/actions/runs/50358758958",
+    "failing_run": "https://github.com/bread9206/late-delivery-risk/actions/runs/50355153172"
+  },
   "peer_review": "Pending another student's review; no feedback invented"
 }

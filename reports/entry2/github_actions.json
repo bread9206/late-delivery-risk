@@ -1,0 +1,30 @@
+{
+  "repository": "https://github.com/bread9206/late-delivery-risk",
+  "intentional_validation_failure": {
+    "conclusion": "failure",
+    "databaseId": 50355153172,
+    "headBranch": "entry2-validation-check",
+    "headSha": "08d0bb9a73e984c90bcb6ed925fc2a21eeaae690",
+    "status": "completed",
+    "url": "https://github.com/bread9206/late-delivery-risk/actions/runs/50355153172"
+  },
+  "passing_main": {
+    "conclusion": "success",
+    "databaseId": 50358758958,
+    "headBranch": "main",
+    "headSha": "5f4ddfd8e1c4038f9bd8154974b3d7d34fcac47b",
+    "status": "completed",
+    "url": "https://github.com/bread9206/late-delivery-risk/actions/runs/50358758958"
+  },
+  "failure_reason": "A deliberately incorrect frozen holdout hash was rejected in make validate; model scoring did not run.",
+  "passing_result": {
+    "tests_passed": 28,
+    "tests_skipped": 1,
+    "skip_reason": "Real-order service parity test needs a local serving bundle, which CI has not trained at the test stage. All 29 tests passed locally.",
+    "holdout_and_full_data_match": true,
+    "auprc": 0.8106292438128636,
+    "recall_at_capacity": 0.4186704384724187,
+    "gate_passed": true
+  },
+  "preprocessing_correction": "See preprocessing_fix.json; equal-value lines use the lowest line_id. Linux and Mac results now match."
+}
