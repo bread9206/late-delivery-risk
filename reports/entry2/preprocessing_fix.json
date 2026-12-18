@@ -1,0 +1,10 @@
+{
+  "reason": "Equal-value product lines used an unspecified sort order, producing different main categories on macOS ARM and Linux x86. Use ascending line_id to break ties before re-running experiments. No raw records, labels, split dates or gate thresholds were changed. This is an explicit preprocessing correction, not an automatic re-freeze.",
+  "changed_orders": 3,
+  "changed_holdout_orders": 1,
+  "old_holdout_sha256": "9098bf093fc32f964a36952e7489af2b73b5a5115a8db145e6bdfa47f380a6da",
+  "new_holdout_sha256": "129eabdbb102b66fc0f371e08dcda9a41c1813aa52a965395e888aa60b4270a3",
+  "old_data_sha256": "b61e28c78f5a94b1581b2d490a5162b36e727875dd233d82378ad63fb12bb559",
+  "new_data_sha256": "352c9d46cdbb808b15af42db7df89979d624f4f5def5baedda28a058f0c83a45",
+  "diagnostic_run": "https://github.com/bread9206/late-delivery-risk/actions/runs/50358014234"
+}

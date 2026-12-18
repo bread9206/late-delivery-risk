@@ -110,3 +110,15 @@ def test_country_vocabulary_uses_training_orders_only():
         "country": ["Malta", "Future-only country", "Future-only country"],
     })
     assert training_countries(orders).tolist() == ["Malta"]
+
+
+def test_equal_value_lines_choose_same_category_after_reordering():
+    lines = example_lines()
+    lines.loc[lines.order_id == 101, "line_total"] = 20.0
+    lines.loc[lines.line_id == 1010, ["category", "dept"]] = ["Fishing", "Fan Shop"]
+    lines.loc[lines.line_id == 1011, ["category", "dept"]] = ["Camping", "Outdoors"]
+    first, _ = build_orders(lines)
+    reversed_rows, _ = build_orders(lines.iloc[::-1])
+    assert first.loc[first.order_id == 101, "main_category"].item() == "Fishing"
+    pd.testing.assert_series_equal(first.main_category, reversed_rows.main_category)
+    pd.testing.assert_series_equal(first.main_dept, reversed_rows.main_dept)

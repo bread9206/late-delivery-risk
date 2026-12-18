@@ -74,11 +74,17 @@ weekly delayed metrics and daily capacity checks. mlruns holds the real MLflow
 run and model records. Keep it locally or as a private CI artifact. The monitoring
 command runs retrospectively; it does not send live alerts or retrain automatically.
 
-The public GitHub repository and actual failing/passing Actions run links are
-pending setup. To show a real validation failure, deliberately change the frozen
-hash on a temporary branch, push it, then restore it and push. Never change the
-gate thresholds to manufacture success. The normal workflow runs on every push.
-Do not claim local logs are GitHub Actions evidence.
+Public repository: https://github.com/bread9206/late-delivery-risk
+The workflow runs on every push. Actual GitHub Actions evidence is recorded
+separately from local test logs. The entry2-validation-check branch demonstrates
+an incorrect frozen fingerprint being rejected before model scoring.
+
+The first Linux run found different main categories for equal-value product lines.
+The code now chooses the lowest line ID when values tie. The documented correction
+in reports/entry2/preprocessing_fix.json affects three orders, one in the holdout.
+Dates, labels, raw records and gate thresholds did not change. Experiments and
+monitoring were rerun. Earlier local_ci_* and raw_download_check reports describe
+the earlier source and fingerprints; their original evidence is retained.
 
 Peer review is pending another student. Review the model card for a manager,
 regulator and engineer on call, then record the actual feedback and one resulting
