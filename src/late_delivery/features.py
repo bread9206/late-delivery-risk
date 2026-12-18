@@ -33,8 +33,8 @@ def training_countries(orders: pd.DataFrame):
 def build_orders(lines: pd.DataFrame):
     """Return one row per order and a separate, aligned outcome frame."""
     g = lines.groupby("order_id", sort=False)
-    # Use the highest-value line for the order's main category and department.
-    main = lines.sort_values("line_total", ascending=False).drop_duplicates("order_id").set_index("order_id")
+    # Highest value wins; the lowest line ID breaks ties consistently on Mac and Linux.
+    main = lines.sort_values(["line_total", "line_id"], ascending=[False, True]).drop_duplicates("order_id").set_index("order_id")
     # Combine product lines so each order is counted once.
     orders = g.agg(placed=("placed", "first"), customer=("customer", "first"), mode=("mode", "first"),
                    promise_days=("promise_days", "first"), market=("market", "first"), region=("region", "first"),

@@ -1,30 +1,30 @@
 {
-  "run_id": "4369dad3114f49aea34587ec43e70516",
+  "run_id": "bb8e35b55b7a48ffab9db7759e18c68d",
   "split": "random",
   "source": {
-    "git_commit": "3045034dc2234a3482197e877466ae4aa15ebb31",
+    "git_commit": "e114f9463e6b02321d89e86af4eabca71e0bf3fb",
     "working_tree_dirty": "true",
-    "source_sha256": "0f3b384109d0d6e563412474eb4df46d6e2bfe4021a23b9a867433cce7e64fb1"
+    "source_sha256": "7d9ccd49529904b66db692f5d5bf1fe0904b51786f2ca527738b20b01c24b4b1"
   },
   "manifest": {
     "start": "2017-01-01",
     "end": "2017-10-01",
     "rows": 15586,
-    "sha256": "9098bf093fc32f964a36952e7489af2b73b5a5115a8db145e6bdfa47f380a6da",
-    "data_sha256": "b61e28c78f5a94b1581b2d490a5162b36e727875dd233d82378ad63fb12bb559",
+    "sha256": "129eabdbb102b66fc0f371e08dcda9a41c1813aa52a965395e888aa60b4270a3",
+    "data_sha256": "352c9d46cdbb808b15af42db7df89979d624f4f5def5baedda28a058f0c83a45",
     "format": "sorted order-level JSON values, dates ISO nanoseconds, float precision 15"
   },
-  "fit_seconds": 0.34106245799921453,
+  "fit_seconds": 0.3475305830070283,
   "train_orders": 31249,
   "test_orders": 15586,
   "evaluation_days": 1004,
   "evaluation_orders_per_day": 15.52390438247012,
-  "prediction_sha256": "12f2be0337107d5f8b353a4a4ae4d1fc58c4de2494b73f8be243dfb7712eba33",
+  "prediction_sha256": "f25fa73c91e8dedeab92b55ecf3645f672da1db532a51f2380c8cf78b3aaa648",
   "metrics": {
-    "auprc": 0.8138974007736768,
-    "roc_auc": 0.7555024598722112,
-    "recall_at_capacity": 0.9341689117957128,
-    "precision_at_capacity": 0.5718895661527429
+    "auprc": 0.8142356735602418,
+    "roc_auc": 0.7552666234864956,
+    "recall_at_capacity": 0.9363945179805553,
+    "precision_at_capacity": 0.5732520616708497
   },
   "baseline": {
     "auprc": 0.8175927840929066,
@@ -39,12 +39,12 @@
     "resamples": 200,
     "intervals": {
       "model_auprc": [
-        0.8045372849381022,
-        0.8220103663607176
+        0.8042236428251044,
+        0.8217168373149915
       ],
       "model_recall_at_capacity": [
-        0.9268059448971557,
-        0.9403577988532327
+        0.9296816934483949,
+        0.9427763384936365
       ],
       "baseline_auprc": [
         0.8093663067155054,
@@ -55,12 +55,12 @@
         0.9415479032225363
       ],
       "difference_auprc": [
-        -0.007972822676483488,
-        0.0011933356869254215
+        -0.007862887292573183,
+        0.0012681762159346638
       ],
       "difference_recall_at_capacity": [
-        -0.0058292515942743985,
-        0.0027115503642220593
+        -0.0039336535863953165,
+        0.005534220060889131
       ]
     }
   },

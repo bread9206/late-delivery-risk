@@ -24,18 +24,6 @@ jobs:
         run: |
           python -m pip install -r requirements.txt
           python -m pip install --no-deps -e .
-      - name: Compare data fingerprints across systems
-        run: |
-          python - <<'PYTHON'
-          from late_delivery.data import load_lines
-          from late_delivery.features import build_orders
-          from late_delivery.holdout import frame_with_outcomes, fingerprint
-          orders, outcomes = build_orders(load_lines())
-          frame = frame_with_outcomes(orders, outcomes)
-          for column in frame:
-              cols = ["order_id", column] if column != "order_id" else ["order_id"]
-              print(column, fingerprint(frame[cols]))
-          PYTHON
       - name: Run ordered checks
         run: make ci
       - name: Keep the actual evidence even on failure

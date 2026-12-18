@@ -1,30 +1,30 @@
 {
-  "run_id": "ac67484fb26b44e6842706d22929d0c3",
+  "run_id": "8a94acad6e454a6296e190bd8e1bf5f9",
   "split": "forward",
   "source": {
-    "git_commit": "3045034dc2234a3482197e877466ae4aa15ebb31",
+    "git_commit": "e114f9463e6b02321d89e86af4eabca71e0bf3fb",
     "working_tree_dirty": "true",
-    "source_sha256": "0f3b384109d0d6e563412474eb4df46d6e2bfe4021a23b9a867433cce7e64fb1"
+    "source_sha256": "7d9ccd49529904b66db692f5d5bf1fe0904b51786f2ca527738b20b01c24b4b1"
   },
   "manifest": {
     "start": "2017-01-01",
     "end": "2017-10-01",
     "rows": 15586,
-    "sha256": "9098bf093fc32f964a36952e7489af2b73b5a5115a8db145e6bdfa47f380a6da",
-    "data_sha256": "b61e28c78f5a94b1581b2d490a5162b36e727875dd233d82378ad63fb12bb559",
+    "sha256": "129eabdbb102b66fc0f371e08dcda9a41c1813aa52a965395e888aa60b4270a3",
+    "data_sha256": "352c9d46cdbb808b15af42db7df89979d624f4f5def5baedda28a058f0c83a45",
     "format": "sorted order-level JSON values, dates ISO nanoseconds, float precision 15"
   },
-  "fit_seconds": 0.36393958299595397,
+  "fit_seconds": 0.35955416699289344,
   "train_orders": 31249,
   "test_orders": 15586,
   "evaluation_days": 273,
   "evaluation_orders_per_day": 57.091575091575095,
-  "prediction_sha256": "1d0d5b25ab9d6c7797ef78c2c8ad1a9c9f5a9cb67e5781f9841678b0ff6dbbe4",
+  "prediction_sha256": "1fe753d363698064bc07a05cd25a5b4718718cbc89998293f5d8f3288ddfd7a6",
   "metrics": {
-    "auprc": 0.8114064742523859,
-    "roc_auc": 0.7568779889615465,
-    "recall_at_capacity": 0.41996699669966997,
-    "precision_at_capacity": 0.8700854700854701
+    "auprc": 0.8106292438128636,
+    "roc_auc": 0.7588114576433305,
+    "recall_at_capacity": 0.4186704384724187,
+    "precision_at_capacity": 0.8673992673992674
   },
   "baseline": {
     "auprc": 0.8088967884414587,
@@ -39,12 +39,12 @@
     "resamples": 200,
     "intervals": {
       "model_auprc": [
-        0.8009737297798343,
-        0.821717256951542
+        0.8009396796227284,
+        0.8213949798352268
       ],
       "model_recall_at_capacity": [
-        0.4144142057866429,
-        0.4268957979849316
+        0.41386537725409533,
+        0.4246056535882018
       ],
       "baseline_auprc": [
         0.7985882934107303,
@@ -55,12 +55,12 @@
         0.4273168279567774
       ],
       "difference_auprc": [
-        -0.002977338845816463,
-        0.0086691081912023
+        -0.0038281823348834815,
+        0.007620794223826556
       ],
       "difference_recall_at_capacity": [
-        -0.0043351945259214,
-        0.0022420137017543536
+        -0.005962926620248663,
+        0.0009468148630719694
       ]
     }
   },
@@ -76,6 +76,6 @@
       "auprc_margin": 0.01
     }
   },
-  "registered_version": "7",
-  "model_uri": "models:/late-delivery-risk/7"
+  "registered_version": "9",
+  "model_uri": "models:/late-delivery-risk/9"
 }

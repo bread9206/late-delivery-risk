@@ -20,6 +20,9 @@ Training is January 2015 to June 2016, validation July to December 2016, frozen
 holdout January to September 2017. Stream checks cover October 2017 to January
 2018. Product lines are combined into one order. The holdout and full order data
 are fingerprinted in config/config.yaml. No filtering by future order status.
+Equal-value product lines use the lowest line ID to choose the main category,
+so Mac and Linux prepare the same records. The correction and old/new
+fingerprints are recorded in reports/entry2/preprocessing_fix.json.
 
 ## Inputs and labels
 
