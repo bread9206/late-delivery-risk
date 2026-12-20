@@ -275,5 +275,10 @@
     "passing_run": "https://github.com/bread9206/late-delivery-risk/actions/runs/50358758958",
     "failing_run": "https://github.com/bread9206/late-delivery-risk/actions/runs/50355153172"
   },
-  "peer_review": "Pending another student's review; no feedback invented"
+  "peer_review": {
+    "status": "student_feedback_received_and_addressed",
+    "evidence": "reports/entry2/peer_review.json",
+    "main_change": "Plain-language model versus rule comparison",
+    "reciprocal_review": "Nathan still needs to provide or confirm his review of the other student's card."
+  }
 }

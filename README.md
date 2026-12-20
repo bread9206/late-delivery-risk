@@ -91,9 +91,11 @@ Dates, labels, raw records and gate thresholds did not change. Experiments and
 monitoring were rerun. Earlier local_ci_* and raw_download_check reports describe
 the earlier source and fingerprints; their original evidence is retained.
 
-Peer review is pending another student. Review the model card for a manager,
-regulator and engineer on call, then record the actual feedback and one resulting
-change. A self-review does not replace the required student swap.
+Student feedback has been received and addressed in the model card. The main
+change explains the practical model-versus-rule result in plain language.
+reports/entry2/peer_review.json records the feedback and responses for all three
+readers. Nathan still needs to record his review of the other student's card to
+complete the reciprocal swap.
 
 ## Service
 

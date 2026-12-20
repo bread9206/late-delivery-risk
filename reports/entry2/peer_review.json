@@ -1,0 +1,51 @@
+{
+  "status": "student_feedback_received_and_addressed",
+  "received_from_user_on": "2026-12-20",
+  "reviewer": "Another student, as reported by Nathan; name not supplied",
+  "review_date": null,
+  "reviewed_card": "docs/model_card.md before these changes",
+  "reviewed_card_source_commit": "5f4ddfd8e1c4038f9bd8154974b3d7d34fcac47b",
+  "feedback": {
+    "manager": {
+      "comment": "The purpose is clear, but AUPRC and PSI need simpler explanations. The similar simple-rule results raise questions about whether model complexity is worthwhile.",
+      "suggested_improvement": "Include a short explanation of the practical benefit compared with the rule and whether the model identifies more late orders.",
+      "why": "Help managers judge whether any improvement justifies extra complexity."
+    },
+    "regulator": {
+      "comment": "Data sources and limitations are clear, but risks from customer history and pseudonymised IDs need more explanation.",
+      "suggested_improvement": "Explain how IDs are protected and who may access customer history.",
+      "why": "Make privacy protections and responsible handling clearer."
+    },
+    "engineer_on_call": {
+      "comment": "Monitoring and rollback are useful, but the failure response needs practical detection checks and response expectations.",
+      "suggested_improvement": "Check whether all daily orders received scores and record failed scoring attempts.",
+      "why": "Identify problems quickly and preserve a way for staff to prioritise orders."
+    },
+    "overall": "Well-structured and honest about model limitations. Most important recommendation: show in non-technical terms whether the model makes a meaningful difference over the simple rule."
+  },
+  "changes": [
+    {
+      "section": "What the results mean for a manager",
+      "response": "Added 3,552 versus 3,571 late orders selected, 41.87% versus 42.09%, and the AUPRC difference interval. Explicitly states that a business gain has not been shown."
+    },
+    {
+      "section": "Data and privacy",
+      "response": "Explained the public teaching-key fallback, linkability, local file permissions, caller-supplied history and absent API authentication. Defined proposed restricted access without claiming it is implemented."
+    },
+    {
+      "section": "Checks when scoring fails",
+      "response": "Separated implemented health/error counters and prediction logs from proposed order reconciliation, persistent logs, alerts, fallback and response targets."
+    }
+  ],
+  "main_change": "Plain-language model versus rule comparison",
+  "numerical_evidence": {
+    "source_run": "83ef132fc7d84861978b49aa45ae73db",
+    "source_commit": "5f4ddfd8e1c4038f9bd8154974b3d7d34fcac47b",
+    "late_holdout_orders": 8484,
+    "model_late_orders_selected": 3552,
+    "rule_late_orders_selected": 3571,
+    "model_minus_rule_late_orders": -19
+  },
+  "new_operational_features_implemented": false,
+  "reciprocal_review": "Nathan still needs to provide or confirm his review of the other student's card."
+}
